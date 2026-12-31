@@ -1,0 +1,443 @@
+1
+00:00:00,005 --> 00:00:05,993
+Welcome to the IQ POS Multi-Project Sales and Bug Tracking CRM complete walkthrough.
+
+2
+00:00:06,013 --> 00:00:12,358
+The Login page is the single entry gate that protects every CRM, project, and bug screen.
+
+3
+00:00:12,378 --> 00:00:18,152
+This application does not have business, location, or terminal selection screens.
+
+4
+00:00:18,172 --> 00:00:24,100
+After signing in, users enter directly into their permitted multi-project workspace.
+
+5
+00:00:24,660 --> 00:00:29,226
+First, let us see how the Login form handles invalid credentials.
+
+6
+00:00:29,246 --> 00:00:35,287
+We type the Super Admin email and an intentionally wrong password, then click Sign in.
+
+7
+00:00:35,307 --> 00:00:43,346
+The server rejects the request with HTTP 401 and displays an inline alert without leaking whether the email exists.
+
+8
+00:00:43,901 --> 00:00:47,879
+Now we enter the valid password and click Sign in.
+
+9
+00:00:47,899 --> 00:00:56,393
+The backend verifies the bcrypt hash, stores a refresh token in MySQL, and sends an access token in memory.
+
+10
+00:00:56,949 --> 00:01:03,138
+Super Admin lands on the Sales Dashboard, the central command center of the CRM.
+
+11
+00:01:03,158 --> 00:01:10,508
+It connects data from Leads, Customers, Deals, Follow-ups, Bugs, and Team metrics in one place.
+
+12
+00:01:10,528 --> 00:01:18,806
+Notice the topbar Project Switcher, date range filters, theme toggle, notification bell, and logout button.
+
+13
+00:01:18,826 --> 00:01:27,508
+The left sidebar shows all twelve modules across seven sections, scrolling smoothly with its scrollbar UI hidden.
+
+14
+00:01:28,068 --> 00:01:30,918
+Now we navigate to Projects and Products.
+
+15
+00:01:30,938 --> 00:01:37,958
+This module separates every software product you sell or support, such as IQPOS or an e-commerce app.
+
+16
+00:01:37,978 --> 00:01:45,554
+It connects to all other modules because every lead, customer, deal, quotation, and bug belongs to a project.
+
+17
+00:01:45,574 --> 00:01:54,758
+Notice the shared SearchInput and custom Dropdown. Every dropdown shows up to five options with vertical scrolling and inline search.
+
+18
+00:01:55,318 --> 00:02:02,881
+Let us create a second product step by step, taking one second per field so every value is easy to read.
+
+19
+00:02:02,901 --> 00:02:10,100
+We enter the unique code SHOPCLOUD, the name ShopCloud E-Commerce, and a short product description.
+
+20
+00:02:10,120 --> 00:02:19,283
+Next we choose category E-Commerce, status Active, version v1.4, base price thirty-five thousand, and the emerald badge color.
+
+21
+00:02:19,303 --> 00:02:26,152
+Clicking Create Project saves it to MySQL and adds it instantly to the topbar Project Switcher.
+
+22
+00:02:26,705 --> 00:02:34,722
+Both IQPOS and SHOPCLOUD now appear in the Projects grid with live counters for leads, open bugs, members, and revenue.
+
+23
+00:02:34,742 --> 00:02:42,132
+Opening the topbar Project Switcher lets Super Admin switch between All Projects or focus on a single product.
+
+24
+00:02:42,688 --> 00:02:48,389
+Next we navigate to Users and Access Control, restricted strictly to Super Admins.
+
+25
+00:02:48,409 --> 00:02:55,222
+This page creates user accounts only, with zero permissions and zero projects assigned by default.
+
+26
+00:02:55,242 --> 00:03:02,918
+That keeps new accounts completely safe until permissions are granted inside one single place: Projects Access.
+
+27
+00:03:03,474 --> 00:03:07,495
+We create our first account: Ananya Iyer, step by step.
+
+28
+00:03:07,515 --> 00:03:16,362
+We fill her full name, email address, phone number, initial password, and choose Sales Manager as her default role label.
+
+29
+00:03:16,382 --> 00:03:23,215
+Clicking Create User saves her account with zero permissions until we assign her to a project.
+
+30
+00:03:23,771 --> 00:03:27,197
+Next we create Arjun Nair, a software engineer.
+
+31
+00:03:27,217 --> 00:03:33,412
+We enter his full name, email, phone, password, and pick Developer as his role label.
+
+32
+00:03:33,432 --> 00:03:40,243
+Later, we will grant him bug-fixing permissions in both projects without QA close permissions.
+
+33
+00:03:40,802 --> 00:03:44,258
+Now we create Karthik Menon, a sales executive.
+
+34
+00:03:44,278 --> 00:03:52,734
+We fill his details slowly, pick Sales Executive, and set Ananya Iyer as his reporting manager for Team data scope.
+
+35
+00:03:52,754 --> 00:03:59,553
+Because he has no assigned projects yet, signing in sends him safely to the No Access screen.
+
+36
+00:04:00,109 --> 00:04:07,845
+Here is our populated Users table showing default roles, managers, active status, and direct links to Projects Access.
+
+37
+00:04:07,865 --> 00:04:15,450
+Opening Reset Password shows how Super Admins can force a password reset and immediately revoke all active sessions.
+
+38
+00:04:16,015 --> 00:04:23,433
+Back on Projects, we click Access on IQ Restaurent POS. This is the single place for all permissions.
+
+39
+00:04:23,453 --> 00:04:31,679
+We select Karthik Menon, choose the Sales Executive role preset, and set Project Data Scope to Own records only.
+
+40
+00:04:31,699 --> 00:04:42,055
+Data Scope controls whose records he sees: Own means only his, Team means his plus direct reports, and All means every record in the project.
+
+41
+00:04:42,075 --> 00:04:48,612
+We check only Leads view and create, Follow-ups view, and Bugs view, create, and comment.
+
+42
+00:04:48,632 --> 00:04:56,337
+The sticky Live Sidebar Preview updates immediately to show his exact sidebar before we click Assign User.
+
+43
+00:04:56,893 --> 00:05:01,578
+Next we assign Arjun Nair as Developer on IQPOS with All records scope.
+
+44
+00:05:01,598 --> 00:05:09,430
+Then we open SHOPCLOUD Access and assign Arjun there as well, while leaving Karthik completely excluded from SHOPCLOUD.
+
+45
+00:05:09,995 --> 00:05:16,846
+Now we navigate to the Leads page. This is one of the most important modules in the entire CRM.
+
+46
+00:05:16,866 --> 00:05:24,510
+What is a Lead? A lead is a potential or prospective buyer who showed interest, not a paying customer yet.
+
+47
+00:05:24,530 --> 00:05:35,852
+Why is this page required? It centralizes inquiries from website forms, referrals, cold calls, WhatsApp, Instagram, and walk-ins so no prospect is ever lost.
+
+48
+00:05:35,872 --> 00:05:44,670
+How do leads move through the workflow? They progress from New to Contacted, Qualified, Proposal, and finally Won or Lost.
+
+49
+00:05:44,690 --> 00:05:54,930
+How does Leads connect to other modules? Every lead belongs to a Project and can be assigned to a Sales Team rep with real-time notifications.
+
+50
+00:05:54,950 --> 00:06:05,551
+Leads link directly to Follow-ups for reminder calls, Meetings for product demos, Deals for revenue forecasting, and Quotations for formal pricing.
+
+51
+00:06:05,571 --> 00:06:14,297
+When a lead buys, clicking Convert atomically creates a Customer record and onboarding Deal inside one MySQL transaction.
+
+52
+00:06:14,317 --> 00:06:24,056
+Client-reported bugs can also link back to a lead, and Dashboard and Reports read Leads data to calculate conversion rates and sales ROI.
+
+53
+00:06:24,618 --> 00:06:29,814
+Let us create our first lead slowly, spending one second on each field.
+
+54
+00:06:29,834 --> 00:06:38,031
+First we choose Project IQPOS, then enter business name Dakshin Flavours Restaurant and contact Ramesh Krishnan.
+
+55
+00:06:38,051 --> 00:06:45,077
+Next we type phone number, email address, select store type Restaurant, and enter three outlets.
+
+56
+00:06:45,097 --> 00:06:53,440
+We add city Chennai, state Tamil Nadu, source Website, and estimated value one hundred sixty-five thousand rupees.
+
+57
+00:06:53,460 --> 00:07:01,576
+Finally we set status Proposal, priority High, assign Ananya Iyer, write discovery notes, and click Create Lead.
+
+58
+00:07:02,127 --> 00:07:07,459
+Now we add MedCore Pharmacy under IQPOS, filling each field at a readable pace.
+
+59
+00:07:07,479 --> 00:07:15,154
+Next we add UrbanThreads Apparel under SHOPCLOUD to show multi-project leads side by side with color-coded badges.
+
+60
+00:07:29,737 --> 00:07:32,781
+Let us demonstrate editing an existing lead.
+
+61
+00:07:32,801 --> 00:07:40,065
+We click the Edit icon on MedCore Pharmacy, update its estimated value and notes, and click Save Changes.
+
+62
+00:07:40,085 --> 00:07:46,203
+The table refreshes instantly and invalidates Dashboard and Reports caches automatically.
+
+63
+00:07:46,768 --> 00:07:54,420
+To demonstrate Delete safely without removing real demo leads, we quickly add a sample lead called Temp Test Cafe.
+
+64
+00:07:54,440 --> 00:07:59,407
+We click its Trash icon, review the confirmation dialog, and click Delete.
+
+65
+00:07:59,427 --> 00:08:07,374
+The backend performs a soft delete so historical references remain protected while hiding the record from active views.
+
+66
+00:08:07,925 --> 00:08:14,520
+Now we click the Assign icon on MedCore Pharmacy and choose Karthik Menon from the custom dropdown.
+
+67
+00:08:14,540 --> 00:08:22,247
+Saving updates ownership in MySQL and sends a live Socket.IO notification to Karthik without refreshing his browser.
+
+68
+00:08:22,799 --> 00:08:29,338
+When Dakshin Flavours Restaurant confirms purchase, we click the green Convert icon.
+
+69
+00:08:29,358 --> 00:08:38,077
+We keep the POS plan, enter billing address and GST tax ID, and keep automatic onboarding deal creation checked.
+
+70
+00:08:38,097 --> 00:08:48,099
+Inside one MySQL transaction, the CRM creates the Customer, marks the Lead Won, and prevents duplicate conversions with HTTP 409.
+
+71
+00:08:48,660 --> 00:08:56,995
+Next we navigate to Customers. Unlike Leads, Customers stores active paying accounts who have purchased your product.
+
+72
+00:08:57,015 --> 00:09:04,496
+Dakshin Flavours Restaurant now appears automatically with its originating Lead ID for full traceability.
+
+73
+00:09:04,516 --> 00:09:13,880
+Opening the Eye icon displays linked Deals, Follow-ups, Meetings, Quotations, billing details, and quick account owner reassignment.
+
+74
+00:09:14,446 --> 00:09:22,142
+Now we open Deals Pipeline, which tracks active revenue opportunities from Discovery to Closed Won or Closed Lost.
+
+75
+00:09:22,162 --> 00:09:28,035
+Deals link directly to Leads and Customers so managers can forecast revenue accurately.
+
+76
+00:09:28,055 --> 00:09:36,426
+We create a deal for MedCore Pharmacy under IQPOS, filling project, title, stage, value, close date, and linked lead slowly.
+
+77
+00:09:36,446 --> 00:09:40,910
+Then we add a second deal for UrbanThreads Apparel under SHOPCLOUD.
+
+78
+00:09:41,473 --> 00:09:48,807
+Each deal row has a portal-rendered inline stage dropdown. We change stage smoothly right inside the table.
+
+79
+00:09:48,827 --> 00:09:56,140
+Switching to Kanban view shows all six drag-and-drop columns powered by dnd-kit with live totals per stage.
+
+80
+00:09:56,701 --> 00:10:04,095
+Next we open Follow-ups, where sales reps manage calls, WhatsApp check-ins, emails, and site visits.
+
+81
+00:10:04,115 --> 00:10:10,474
+A background cron job scans pending reminders every five minutes using UTC timestamps.
+
+82
+00:10:10,494 --> 00:10:17,666
+We schedule a call one hour from now linked to MedCore Pharmacy, filling each field deliberately.
+
+83
+00:10:17,686 --> 00:10:22,876
+Notice it appears cleanly under Today with zero false overdue warnings.
+
+84
+00:10:23,440 --> 00:10:30,686
+Meetings coordinates online product demos and in-person store visits linked to leads or customers.
+
+85
+00:10:30,706 --> 00:10:40,466
+We schedule an online demo for MedCore Pharmacy, entering project, title, date, duration, mode, video link, linked lead, and agenda.
+
+86
+00:10:40,486 --> 00:10:47,470
+Once saved, web links become clickable Join buttons with one-click Complete and Cancel actions.
+
+87
+00:10:48,029 --> 00:10:56,680
+Now we open Quotations, where sales teams generate formal pricing proposals connected to leads, customers, and deals.
+
+88
+00:10:56,700 --> 00:11:04,834
+We fill project IQPOS, link customer Dakshin Flavours Restaurant, set status Sent, and choose a validity date.
+
+89
+00:11:04,854 --> 00:11:13,431
+We add software license, touch POS hardware terminals, and setup training rows, plus a five thousand rupee discount.
+
+90
+00:11:13,451 --> 00:11:21,007
+Grand total previews live and is authoritatively recalculated on the server inside a MySQL transaction.
+
+91
+00:11:21,560 --> 00:11:28,413
+From the Quotations table, authorized users click PDF to stream a branded PDFKit quote document.
+
+92
+00:11:28,433 --> 00:11:37,336
+Clicking the paperclip opens Attachments, where we upload a hardware spec PDF validated by MIME type and five megabyte limit.
+
+93
+00:11:37,898 --> 00:11:45,644
+Next we navigate to Bugs and Issues, connecting customer support, sales, developers, and QA in one tracker.
+
+94
+00:11:45,664 --> 00:11:54,061
+Every bug gets a project-prefixed code such as IQPOS-BUG-0001 and links optionally to the affected customer or lead.
+
+95
+00:11:54,081 --> 00:12:05,117
+We report a critical Bluetooth printing bug step by step: project, title, severity, priority, environment, module area, details, and assignee Arjun Nair.
+
+96
+00:12:05,675 --> 00:12:10,904
+We also log a high-severity checkout bug under SHOPCLOUD assigned to Arjun Nair.
+
+97
+00:12:10,924 --> 00:12:17,395
+Switching to the Board view displays the six-column bug lifecycle from Open to Closed and Reopened.
+
+98
+00:12:17,415 --> 00:12:24,826
+Opening the Bug Detail Drawer lets teams upload diagnostic files and post highlighted internal dev or QA comments.
+
+99
+00:12:25,379 --> 00:12:35,816
+Management opens Sales Team to review workload per rep: assigned leads, open deals, won revenue, follow-ups, customers, and open bugs.
+
+100
+00:12:35,836 --> 00:12:43,371
+Powered by TanStack Table, managers can sort any column and toggle column visibility dynamically.
+
+101
+00:12:43,935 --> 00:12:54,582
+Returning to the Dashboard, every KPI card, funnel bar, trend area, deal pie chart, leaderboard, and bug severity chart has updated automatically.
+
+102
+00:12:54,602 --> 00:13:02,531
+We toggle Dark Mode and open the real-time Notification Bell drawer fed by Socket.IO and infinite pagination.
+
+103
+00:13:03,089 --> 00:13:11,259
+Reports provide filterable summaries for Leads, Sales, and Bugs with formula-safe CSV and Excel XLSX downloads.
+
+104
+00:13:11,279 --> 00:13:16,191
+Every tab strictly enforces the active project and user data scope.
+
+105
+00:13:16,748 --> 00:13:20,145
+Now we log out and sign in as Karthik Menon.
+
+106
+00:13:20,165 --> 00:13:28,272
+His Project Switcher shows only IQPOS, and his sidebar shows only Leads, Follow-ups, and Bugs and Issues.
+
+107
+00:13:28,292 --> 00:13:37,248
+On Leads, Own data scope ensures he sees only MedCore Pharmacy assigned to him, never another rep or SHOPCLOUD lead.
+
+108
+00:13:37,268 --> 00:13:42,768
+Trying to open Users directly returns a strict 403 Access Denied screen.
+
+109
+00:13:43,326 --> 00:13:50,555
+Finally, we sign in as Developer Arjun Nair, switch to SHOPCLOUD, and open SHOPCLOUD-BUG-0001.
+
+110
+00:13:50,575 --> 00:14:00,803
+He sees only In Progress, In Review, and Mark Resolved buttons. QA-only Verify and Close controls stay hidden and blocked on the API.
+
+111
+00:14:00,823 --> 00:14:10,396
+This completes the full slow-paced IQ POS Multi-Project Sales and Bug Tracking CRM workflow from login to final verification.
