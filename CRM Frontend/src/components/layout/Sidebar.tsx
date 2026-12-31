@@ -79,7 +79,7 @@ export function Sidebar() {
           )}
         </div>
 
-        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+        <nav className="no-scrollbar flex-1 space-y-5 overflow-y-auto px-3 py-4">
           {groupedSections.length === 0 ? (
             !compact && (
               <p className="px-2 text-xs text-slate-400">
